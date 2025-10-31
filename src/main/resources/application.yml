@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: myapp
+  cloud:
+    vault:
+      uri: http://localhost:8201
+      token: root-token
+      kv:
+        enabled: true
+        backend: kv
+        default-context: myapp
+  config:
+    import: "vault://kv/myapp"
+secrets:
+  refresh-cron: "*/20 * * * * *"
